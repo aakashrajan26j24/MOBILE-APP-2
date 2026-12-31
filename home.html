@@ -13,12 +13,18 @@
           <div class="brand-icon" aria-hidden="true">C</div>
           <span class="brand-name">CashKit</span>
         </div>
-        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+          </div>
+          <button type="button" class="logout-btn" id="logout-btn" data-i18n="signOut">Sign Out</button>
+        </div>
       </header>
 
       <section class="greeting">
-        <h1 id="welcome-title">Welcome back</h1>
-        <p>Your emergency cash reserve is ready whenever you need it.</p>
+        <h1 id="welcome-title" data-i18n="welcomeBack">Welcome back</h1>
+        <p data-i18n="subtitle">Your emergency cash reserve is ready whenever you need it.</p>
       </section>
 
       <div class="low-cash-banner" id="low-cash-banner" role="alert" aria-live="assertive">
@@ -150,5 +156,6 @@
     </main>
 
     <script src="home.js"></script>
+    <script src="i18n.js"></script>
   </body>
 </html>
