@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Backup &amp; Restore</title>
+    <link rel="stylesheet" href="backup.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="sync-pill" id="count-pill">0 Items</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Backup &amp; Restore Data</h1>
+        <p>Export all your CashKit records offline as a JSON file or restore them anytime.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>Export Backup</h2>
+        <p class="desc">Download your balance, expenses, contacts, reminders, and settings to this device.</p>
+        <button type="button" class="btn-primary" id="export-btn">Download Backup (.json)</button>
+      </section>
+
+      <section class="section-card">
+        <h2>Restore from Backup</h2>
+        <p class="desc">Select a previously exported CashKit `.json` backup file to restore your data.</p>
+        <label class="btn-secondary" for="import-file">Choose Backup File</label>
+        <input class="file-input" id="import-file" type="file" accept="application/json,.json" />
+      </section>
+
+      <section class="section-card">
+        <h2>Reset App Data</h2>
+        <p class="desc">Clear all locally stored CashKit data from this browser.</p>
+        <button type="button" class="btn-danger" id="clear-btn">Clear All Local Data</button>
+      </section>
+
+      <p class="status-msg" id="backup-status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="backup.js"></script>
+  </body>
+</html>
