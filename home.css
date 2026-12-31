@@ -333,3 +333,37 @@ body {
   color: var(--danger);
   min-height: 16px;
 }
+
+.low-cash-banner {
+  display: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.low-cash-banner.show {
+  display: flex;
+}
+
+.low-cash-banner p {
+  color: #fca5a5;
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.dismiss-btn {
+  background: transparent;
+  border: none;
+  color: #fecaca;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+}
