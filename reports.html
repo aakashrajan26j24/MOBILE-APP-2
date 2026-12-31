@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Expense Report Charts</title>
+    <link rel="stylesheet" href="reports.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="report-pill">Reports</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Expense Report</h1>
+        <p>Visual summary of your emergency spending by category and day.</p>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span>Total Spent</span>
+          <strong id="kpi-total">$0.00</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Top Category</span>
+          <strong id="kpi-top">Food</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Avg / Day</span>
+          <strong id="kpi-avg">$0.00</strong>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h2>Spending by Category</h2>
+        <div class="bar-chart" id="category-chart"></div>
+      </section>
+
+      <section class="section-card">
+        <h2>7-Day Spending Overview</h2>
+        <div class="column-chart" id="weekly-chart"></div>
+      </section>
+    </main>
+
+    <script src="reports.js"></script>
+  </body>
+</html>
