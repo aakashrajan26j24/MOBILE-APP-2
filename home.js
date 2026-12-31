@@ -112,5 +112,44 @@ document.getElementById("logout-btn").addEventListener("click", () => {
   window.location.href = "index.html";
 });
 
+const saveCashForm = document.getElementById("save-cash-form");
+const saveAmountInput = document.getElementById("save-amount");
+const saveNoteInput = document.getElementById("save-note");
+const saveErrorEl = document.getElementById("save-error");
+const presetChips = document.querySelectorAll(".chip");
+
+presetChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    presetChips.forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    saveAmountInput.value = chip.dataset.amount;
+    saveErrorEl.textContent = "";
+  });
+});
+
+saveCashForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  saveErrorEl.textContent = "";
+
+  const amount = parseFloat(saveAmountInput.value);
+  if (Number.isNaN(amount) || amount <= 0) {
+    saveErrorEl.textContent = "Please enter a valid amount greater than $0.";
+    return;
+  }
+
+  const rounded = Math.round(amount * 100) / 100;
+  const note = saveNoteInput.value.trim() || "Saved emergency cash";
+
+  balance = Math.round((balance + rounded) * 100) / 100;
+  recordTransaction(note, rounded);
+  renderBalance();
+  renderTransactions();
+
+  feedbackEl.textContent = `Saved ${formatMoney(rounded)} to your emergency cash balance.`;
+  saveAmountInput.value = "";
+  saveNoteInput.value = "";
+  presetChips.forEach((c) => c.classList.remove("active"));
+});
+
 renderBalance();
 renderTransactions();
