@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Emergency Fund Savings Goal</title>
+    <link rel="stylesheet" href="savings-goal.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="goal-pill">Savings Goal</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Emergency Fund Goal</h1>
+        <p>Set a target safety net and track every contribution toward it.</p>
+      </section>
+
+      <section class="goal-card">
+        <div class="goal-pct" id="goal-pct">0%</div>
+        <p class="goal-amounts" id="goal-amounts">$0.00 saved of $3,000.00</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="goal-fill"></div>
+        </div>
+        <p class="goal-eta" id="goal-eta">Estimated completion: —</p>
+      </section>
+
+      <section class="section-card">
+        <h2>Add Contribution</h2>
+        <form id="contrib-form" class="inline-form">
+          <input id="contrib-amount" type="number" min="1" step="0.01" placeholder="Amount ($)" required />
+          <button type="submit" class="btn-primary">Add</button>
+        </form>
+        <p class="feedback" id="goal-feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="section-card">
+        <h2>Goal Settings</h2>
+        <form id="settings-form" class="goal-form">
+          <input id="target-input" type="number" min="50" step="10" placeholder="Target amount ($)" required />
+          <input id="monthly-input" type="number" min="10" step="5" placeholder="Monthly saving ($)" required />
+          <button type="submit" class="btn-primary">Update Goal</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="savings-goal.js"></script>
+  </body>
+</html>
