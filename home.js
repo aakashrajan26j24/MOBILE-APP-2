@@ -1,6 +1,13 @@
 const GOAL_AMOUNT = 2000;
 const STORAGE_KEY = "cashkit_emergency_balance";
 const TX_STORAGE_KEY = "cashkit_emergency_transactions";
+const ALERT_THRESHOLD_KEY = "cashkit_low_cash_threshold";
+
+let lowCashThreshold = Number(localStorage.getItem(ALERT_THRESHOLD_KEY));
+if (Number.isNaN(lowCashThreshold) || localStorage.getItem(ALERT_THRESHOLD_KEY) === null) {
+  lowCashThreshold = 500;
+}
+let alertDismissed = false;
 
 const balanceEl = document.getElementById("balance-amount");
 const toggleBtn = document.getElementById("toggle-balance");
@@ -74,6 +81,30 @@ function renderBalance() {
   } else {
     reserveStatus.textContent = "Needs Top-up";
   }
+
+  checkLowCashAlert();
+}
+
+function checkLowCashAlert() {
+  const banner = document.getElementById("low-cash-banner");
+  const msg = document.getElementById("low-cash-message");
+  if (!banner || !msg) return;
+
+  if (!alertDismissed && balance < lowCashThreshold) {
+    msg.textContent = `Balance (${formatMoney(balance)}) is below your ${formatMoney(lowCashThreshold)} threshold. Consider topping up soon.`;
+    banner.classList.add("show");
+  } else {
+    banner.classList.remove("show");
+  }
+}
+
+const dismissAlertBtn = document.getElementById("dismiss-alert-btn");
+if (dismissAlertBtn) {
+  dismissAlertBtn.addEventListener("click", () => {
+    alertDismissed = true;
+    const banner = document.getElementById("low-cash-banner");
+    if (banner) banner.classList.remove("show");
+  });
 }
 
 function recordTransaction(label, amount) {
