@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Help &amp; Support</title>
+    <link rel="stylesheet" href="support.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="help-pill">Support</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Help &amp; Support</h1>
+        <p>Find quick answers about CashKit or send us a support message.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Does CashKit work without internet?</summary>
+            <p>Yes. Your emergency cash balance, expense tracker, offline payment records, checklist, and QR card are all stored locally in your browser.</p>
+          </details>
+          <details>
+            <summary>How do I back up my CashKit data?</summary>
+            <p>Open Backup &amp; Restore from the home page and download your `.json` backup file to save or transfer your records.</p>
+          </details>
+          <details>
+            <summary>How do I lock the app with a PIN?</summary>
+            <p>Open Lock App / Manage PIN from the home page to create a 4-digit PIN stored securely as a SHA-256 hash on your device.</p>
+          </details>
+          <details>
+            <summary>Can I switch between Tamil and English?</summary>
+            <p>Yes. Use the EN / தமிழ் toggle in the top header of the home page.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h2>Contact Support</h2>
+        <form id="support-form" class="support-form">
+          <input id="sup-name" type="text" placeholder="Your name" required />
+          <input id="sup-contact" type="text" placeholder="Email or phone number" required />
+          <select id="sup-topic" aria-label="Support topic">
+            <option value="General Question">General Question</option>
+            <option value="Offline Records">Offline Records</option>
+            <option value="Backup & Restore">Backup &amp; Restore</option>
+            <option value="PIN Lock">PIN Lock</option>
+          </select>
+          <textarea id="sup-message" placeholder="How can we help?" required></textarea>
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+        <p class="feedback" id="sup-feedback" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="support.js"></script>
+  </body>
+</html>
