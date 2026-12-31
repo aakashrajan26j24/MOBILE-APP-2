@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Family Expense Sharing</title>
+    <link rel="stylesheet" href="family-share.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="share-pill">Family Split</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Family Expense Sharing</h1>
+        <p>Split emergency costs fairly among family members and see who owes what.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>Family Members</h2>
+        <form id="member-form" class="inline-form">
+          <input id="member-name" type="text" maxlength="25" placeholder="Add family member name" required />
+          <button type="submit" class="btn-primary">Add</button>
+        </form>
+        <div class="member-chips" id="member-chips"></div>
+      </section>
+
+      <section class="section-card">
+        <h2>Add Shared Expense</h2>
+        <form id="shared-expense-form" class="share-form" novalidate>
+          <div class="form-grid">
+            <select id="paid-by" aria-label="Paid by"></select>
+            <input id="shared-amount" type="number" min="0.01" step="0.01" placeholder="Amount ($)" required />
+          </div>
+          <input id="shared-note" type="text" maxlength="40" placeholder="Description (e.g., Groceries, Fuel)" required />
+          <button type="submit" class="btn-primary">Split Equally</button>
+          <span class="error-msg" id="share-error" role="alert"></span>
+        </form>
+      </section>
+
+      <section class="section-card">
+        <h2>Balance Summary</h2>
+        <ul class="summary-list" id="summary-list"></ul>
+      </section>
+
+      <section class="section-card">
+        <h2>Shared Expense History</h2>
+        <ul class="expense-list" id="shared-list"></ul>
+      </section>
+    </main>
+
+    <script src="family-share.js"></script>
+  </body>
+</html>
