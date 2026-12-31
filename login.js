@@ -67,7 +67,10 @@ loginForm.addEventListener("submit", (event) => {
     localStorage.removeItem("cashkit_remembered_user");
   }
 
-  showStatus("success", `Welcome back to CashKit, ${identifier}!`);
+  showStatus("success", `Welcome back to CashKit, ${identifier}! Redirecting...`);
+  setTimeout(() => {
+    window.location.href = "home.html";
+  }, 600);
 });
 
 const savedUser = localStorage.getItem("cashkit_remembered_user");
