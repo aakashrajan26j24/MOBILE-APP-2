@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Food, Medicine &amp; Travel</title>
+    <link rel="stylesheet" href="essentials.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="total-pill" id="overall-total">Total: $0.00</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Essential Expense Lists</h1>
+        <p>Organized lists for your Food, Medicine, and Travel expenses.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>Add to List</h2>
+        <form id="essential-form" class="add-form" novalidate>
+          <div class="form-grid">
+            <select id="essential-category" aria-label="Category">
+              <option value="Food">Food</option>
+              <option value="Medicine">Medicine</option>
+              <option value="Travel">Travel</option>
+            </select>
+            <input
+              id="essential-amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="Amount ($)"
+              aria-label="Amount"
+              required
+            />
+          </div>
+          <input
+            id="essential-name"
+            type="text"
+            maxlength="40"
+            placeholder="Item name (e.g., Rice pack, Inhaler, Bus fare)"
+            aria-label="Item name"
+            required
+          />
+          <button type="submit" class="btn-primary">Add Item</button>
+          <span class="error-msg" id="essential-error" role="alert"></span>
+        </form>
+      </section>
+
+      <section class="section-card">
+        <div class="group-header">
+          <h2><span class="dot food"></span> Food</h2>
+          <span class="group-total" id="food-total">$0.00</span>
+        </div>
+        <ul class="item-list" id="food-list"></ul>
+      </section>
+
+      <section class="section-card">
+        <div class="group-header">
+          <h2><span class="dot medicine"></span> Medicine</h2>
+          <span class="group-total" id="medicine-total">$0.00</span>
+        </div>
+        <ul class="item-list" id="medicine-list"></ul>
+      </section>
+
+      <section class="section-card">
+        <div class="group-header">
+          <h2><span class="dot travel"></span> Travel</h2>
+          <span class="group-total" id="travel-total">$0.00</span>
+        </div>
+        <ul class="item-list" id="travel-list"></ul>
+      </section>
+    </main>
+
+    <script src="essentials.js"></script>
+  </body>
+</html>
