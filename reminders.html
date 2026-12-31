@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Cash Withdrawal Reminders</title>
+    <link rel="stylesheet" href="reminders.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="count-pill" id="active-count">0 Active</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Cash Withdrawal Reminders</h1>
+        <p>Schedule alerts so you always keep enough emergency cash on hand.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>Create Reminder</h2>
+        <form id="reminder-form" class="reminder-form" novalidate>
+          <div class="form-grid">
+            <input
+              id="rem-amount"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Amount ($)"
+              aria-label="Withdrawal amount"
+              required
+            />
+            <select id="rem-repeat" aria-label="Repeat frequency">
+              <option value="Once">Once</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Monthly">Monthly</option>
+            </select>
+          </div>
+          <input id="rem-datetime" type="datetime-local" aria-label="Reminder date and time" required />
+          <input
+            id="rem-note"
+            type="text"
+            maxlength="45"
+            placeholder="Note (e.g., Storm prep cash withdrawal)"
+            aria-label="Reminder note"
+            required
+          />
+          <button type="submit" class="btn-primary">Save Reminder</button>
+          <span class="error-msg" id="rem-error" role="alert"></span>
+        </form>
+      </section>
+
+      <section class="section-card">
+        <h2>Upcoming Reminders</h2>
+        <ul class="reminder-list" id="reminder-list"></ul>
+      </section>
+    </main>
+
+    <script src="reminders.js"></script>
+  </body>
+</html>
