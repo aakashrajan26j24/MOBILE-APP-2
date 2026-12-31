@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Nearby ATM &amp; Bank Finder</title>
+    <link rel="stylesheet" href="atm-finder.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <button type="button" class="loc-btn" id="locate-btn">Use My Location</button>
+      </header>
+
+      <section class="page-header">
+        <h1>Nearby ATM &amp; Bank Finder</h1>
+        <p>Find working ATMs, banks, and emergency cash-out points near you.</p>
+      </section>
+
+      <p class="loc-status" id="loc-status" role="status" aria-live="polite"></p>
+
+      <input
+        id="search-input"
+        type="search"
+        class="search-box"
+        placeholder="Search by bank name or street..."
+        aria-label="Search nearby ATMs and banks"
+      />
+
+      <div class="filter-row" role="group" aria-label="Filter by location type">
+        <button type="button" class="filter-chip active" data-type="All">All</button>
+        <button type="button" class="filter-chip" data-type="ATM">ATM</button>
+        <button type="button" class="filter-chip" data-type="Bank">Bank</button>
+        <button type="button" class="filter-chip" data-type="Cash-Out">Cash-Out</button>
+      </div>
+
+      <ul class="place-list" id="place-list"></ul>
+    </main>
+
+    <script src="atm-finder.js"></script>
+  </body>
+</html>
