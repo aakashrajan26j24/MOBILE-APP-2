@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Government Relief Funds</title>
+    <link rel="stylesheet" href="relief-funds.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="gov-pill">Relief Info</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Government Relief Funds</h1>
+        <p>Key emergency assistance programs, eligibility basics, and helplines.</p>
+      </section>
+
+      <input
+        id="fund-search"
+        type="search"
+        class="search-box"
+        placeholder="Search relief schemes..."
+        aria-label="Search relief schemes"
+      />
+
+      <div class="filter-row" role="group" aria-label="Filter relief programs">
+        <button type="button" class="filter-chip active" data-cat="All">All</button>
+        <button type="button" class="filter-chip" data-cat="Disaster">Disaster</button>
+        <button type="button" class="filter-chip" data-cat="Medical">Medical</button>
+        <button type="button" class="filter-chip" data-cat="Food">Food</button>
+        <button type="button" class="filter-chip" data-cat="Housing">Housing</button>
+      </div>
+
+      <ul class="fund-list" id="fund-list"></ul>
+    </main>
+
+    <script src="relief-funds.js"></script>
+  </body>
+</html>
