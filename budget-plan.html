@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — 7-Day Emergency Budget Plan</title>
+    <link rel="stylesheet" href="budget-plan.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="days-pill">7-Day Plan</span>
+      </header>
+
+      <section class="page-header">
+        <h1>7-Day Emergency Budget</h1>
+        <p>Split your emergency fund into a simple, safe daily survival plan.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>Total 7-Day Budget</h2>
+        <form id="budget-form" class="budget-form">
+          <input
+            id="total-budget-input"
+            type="number"
+            min="7"
+            step="1"
+            placeholder="Enter total ($)"
+            aria-label="Total 7-day emergency budget"
+            required
+          />
+          <button type="submit" class="btn-primary">Update</button>
+        </form>
+        <div class="summary-row">
+          <div class="summary-box">
+            <span>Daily Allowance</span>
+            <strong id="daily-allowance">$100.00</strong>
+          </div>
+          <div class="summary-box">
+            <span>Completed Days</span>
+            <strong id="completed-count">0 / 7</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h2>Day-by-Day Allocation</h2>
+        <ul class="day-list" id="day-list"></ul>
+      </section>
+    </main>
+
+    <script src="budget-plan.js"></script>
+  </body>
+</html>
