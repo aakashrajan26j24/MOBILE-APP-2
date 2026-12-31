@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Emergency Contacts</title>
+    <link rel="stylesheet" href="contacts.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="sos-pill">SOS Contacts</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Emergency Contact List</h1>
+        <p>Quick-dial helplines and trusted family contacts saved for offline access.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>Emergency Helplines</h2>
+        <ul class="contact-list" id="helpline-list"></ul>
+      </section>
+
+      <section class="section-card">
+        <h2>Add Personal Contact</h2>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-grid">
+            <input id="contact-name" type="text" maxlength="30" placeholder="Full name" required />
+            <input id="contact-role" type="text" maxlength="20" placeholder="Relation (e.g., Mom)" required />
+          </div>
+          <input id="contact-phone" type="tel" maxlength="16" placeholder="Phone number" required />
+          <button type="submit" class="btn-primary">Save Contact</button>
+          <span class="error-msg" id="contact-error" role="alert"></span>
+        </form>
+      </section>
+
+      <section class="section-card">
+        <h2>Trusted Contacts</h2>
+        <ul class="contact-list" id="personal-list"></ul>
+      </section>
+    </main>
+
+    <script src="contacts.js"></script>
+  </body>
+</html>
