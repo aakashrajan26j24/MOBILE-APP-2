@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Disaster Expense Tracker</title>
+    <link rel="stylesheet" href="expenses.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="badge">Disaster Mode</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Daily Expense Tracker</h1>
+        <p>Track essential spending during emergencies and stay within your daily limit.</p>
+      </section>
+
+      <section class="summary-card" aria-label="Daily Spending Summary">
+        <div class="summary-grid">
+          <div>
+            <span>Spent Today</span>
+            <strong id="spent-today">$0.00</strong>
+          </div>
+          <div>
+            <span>Remaining Limit</span>
+            <strong id="remaining-limit">$150.00</strong>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="budget-fill"></div>
+        </div>
+        <p class="progress-label" id="budget-status">0% of $150.00 daily limit used</p>
+      </section>
+
+      <section class="section-card" aria-labelledby="add-expense-heading">
+        <h2 id="add-expense-heading">Log Essential Expense</h2>
+        <form id="expense-form" class="expense-form" novalidate>
+          <div class="form-grid">
+            <input
+              id="expense-amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="Amount ($)"
+              aria-label="Expense amount"
+              required
+            />
+            <select id="expense-category" aria-label="Expense category">
+              <option value="Food & Water">Food &amp; Water</option>
+              <option value="Medical">Medical</option>
+              <option value="Shelter">Shelter</option>
+              <option value="Transport">Transport</option>
+              <option value="Power/Fuel">Power / Fuel</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <input
+            id="expense-note"
+            type="text"
+            maxlength="50"
+            placeholder="Item description (e.g., Drinking water, First aid)"
+            aria-label="Expense description"
+            required
+          />
+          <button type="submit" class="btn-primary">Add Expense</button>
+          <span class="error-msg" id="expense-error" role="alert"></span>
+        </form>
+      </section>
+
+      <section class="section-card">
+        <h2>Today's Essential Expenses</h2>
+        <div class="filter-row" id="filter-row" role="group" aria-label="Filter expenses by category">
+          <button type="button" class="filter-chip active" data-category="All">All</button>
+          <button type="button" class="filter-chip" data-category="Food & Water">Food &amp; Water</button>
+          <button type="button" class="filter-chip" data-category="Medical">Medical</button>
+          <button type="button" class="filter-chip" data-category="Shelter">Shelter</button>
+          <button type="button" class="filter-chip" data-category="Power/Fuel">Power/Fuel</button>
+        </div>
+        <ul class="expense-list" id="expense-list"></ul>
+      </section>
+    </main>
+
+    <script src="expenses.js"></script>
+  </body>
+</html>
