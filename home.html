@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Home</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <div class="brand-mini">
+          <div class="brand-icon" aria-hidden="true">C</div>
+          <span class="brand-name">CashKit</span>
+        </div>
+        <button type="button" class="logout-btn" id="logout-btn">Sign Out</button>
+      </header>
+
+      <section class="greeting">
+        <h1 id="welcome-title">Welcome back</h1>
+        <p>Your emergency cash reserve is ready whenever you need it.</p>
+      </section>
+
+      <section class="balance-card" aria-label="Emergency Cash Balance">
+        <div class="balance-header">
+          <span class="balance-label">Emergency Cash Balance</span>
+          <button type="button" class="toggle-btn" id="toggle-balance">Hide</button>
+        </div>
+
+        <div class="balance-amount" id="balance-amount">$1,250.00</div>
+
+        <div class="goal-meta">
+          <span id="goal-progress-text">62.5% of target reached</span>
+          <span id="goal-target-text">Goal: $2,000.00</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" class="btn btn-add" id="add-cash-btn">+ Add $100</button>
+          <button type="button" class="btn btn-withdraw" id="withdraw-cash-btn">− Withdraw $50</button>
+        </div>
+        <div class="feedback" id="action-feedback" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="section-card">
+        <h2>Reserve Snapshot</h2>
+        <div class="quick-stats">
+          <div class="stat-box">
+            <span>Monthly Safe Limit</span>
+            <strong>$400.00</strong>
+          </div>
+          <div class="stat-box">
+            <span>Status</span>
+            <strong id="reserve-status">On Track</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h2>Recent Emergency Activity</h2>
+        <ul class="tx-list" id="tx-list"></ul>
+      </section>
+    </main>
+
+    <script src="home.js"></script>
+  </body>
+</html>
