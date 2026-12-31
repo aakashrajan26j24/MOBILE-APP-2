@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — UPI Payment Status Checker</title>
+    <link rel="stylesheet" href="upi-status.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="upi-pill">UPI Check</span>
+      </header>
+
+      <section class="page-header">
+        <h1>UPI Payment Status</h1>
+        <p>Verify any UPI transaction using its UTR / reference number.</p>
+      </section>
+
+      <section class="section-card">
+        <h2>Check Transaction</h2>
+        <form id="upi-form" class="check-form" novalidate>
+          <input
+            id="utr-input"
+            type="text"
+            maxlength="22"
+            placeholder="Enter 12-digit UTR / Ref ID"
+            aria-label="UPI transaction reference ID"
+            required
+          />
+          <button type="submit" class="btn-primary">Check Status</button>
+          <span class="error-msg" id="upi-error" role="alert"></span>
+        </form>
+        <div class="sample-row">
+          <button type="button" class="sample-btn" data-utr="436512345678">Try Success</button>
+          <button type="button" class="sample-btn" data-utr="436598765432">Try Pending</button>
+          <button type="button" class="sample-btn" data-utr="436500001111">Try Failed</button>
+        </div>
+      </section>
+
+      <section class="result-card" id="result-card" aria-live="polite"></section>
+
+      <section class="section-card" style="margin-top: 16px;">
+        <h2>Recent Status Checks</h2>
+        <ul class="history-list" id="history-list"></ul>
+      </section>
+    </main>
+
+    <script src="upi-status.js"></script>
+  </body>
+</html>
