@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Donation &amp; Help Request</title>
+    <link rel="stylesheet" href="help-request.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="aid-pill">Community Aid</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Donation &amp; Help Request</h1>
+        <p>Submit an emergency help request or pledge support for affected families.</p>
+      </section>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-help" role="tab" aria-selected="true">Request Help</button>
+        <button type="button" class="tab-btn" id="tab-donate" role="tab" aria-selected="false">Make Donation</button>
+      </div>
+
+      <section class="section-card">
+        <form id="help-form" class="aid-form">
+          <h2>Emergency Help Request</h2>
+          <div class="form-grid">
+            <input id="help-name" type="text" placeholder="Your name" required />
+            <input id="help-phone" type="tel" placeholder="Phone number" required />
+          </div>
+          <div class="form-grid">
+            <select id="help-type" aria-label="Help needed">
+              <option value="Emergency Cash">Emergency Cash</option>
+              <option value="Food & Water">Food &amp; Water</option>
+              <option value="Medical Supplies">Medical Supplies</option>
+              <option value="Shelter">Shelter</option>
+            </select>
+            <select id="help-urgency" aria-label="Urgency level">
+              <option value="Normal">Normal</option>
+              <option value="Urgent">Urgent</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+          <textarea id="help-details" placeholder="Briefly describe what you need and your location..." required></textarea>
+          <button type="submit" class="btn-primary">Submit Help Request</button>
+        </form>
+
+        <form id="donate-form" class="aid-form hidden">
+          <h2>Pledge a Donation</h2>
+          <input id="donate-name" type="text" placeholder="Donor name" required />
+          <div class="form-grid">
+            <select id="donate-type" aria-label="Donation type">
+              <option value="Cash">Cash</option>
+              <option value="Food Packs">Food Packs</option>
+              <option value="Medicine">Medicine</option>
+              <option value="Clothes">Clothes</option>
+            </select>
+            <input id="donate-amount" type="text" placeholder="Amount / Qty" required />
+          </div>
+          <textarea id="donate-note" placeholder="Optional note or drop-off details..."></textarea>
+          <button type="submit" class="btn-primary">Submit Donation</button>
+        </form>
+
+        <p class="feedback" id="aid-feedback" role="status" aria-live="polite" style="margin-top: 10px;"></p>
+      </section>
+
+      <section class="section-card">
+        <h2>Recent Submissions</h2>
+        <ul class="entry-list" id="entry-list"></ul>
+      </section>
+    </main>
+
+    <script src="help-request.js"></script>
+  </body>
+</html>
