@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Disaster Alert Notifications</title>
+    <link rel="stylesheet" href="disaster-alerts.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <button type="button" class="mark-btn" id="mark-all-btn">Mark All Read</button>
+      </header>
+
+      <section class="page-header">
+        <h1>Disaster Alerts</h1>
+        <p>Live-style emergency warnings, weather advisories, and safety guidance.</p>
+      </section>
+
+      <div class="filter-row" role="group" aria-label="Filter alerts by severity">
+        <button type="button" class="filter-chip active" data-sev="All">All</button>
+        <button type="button" class="filter-chip" data-sev="critical">Critical</button>
+        <button type="button" class="filter-chip" data-sev="warning">Warning</button>
+        <button type="button" class="filter-chip" data-sev="advisory">Advisory</button>
+      </div>
+
+      <ul class="alert-list" id="alert-list"></ul>
+    </main>
+
+    <script src="disaster-alerts.js"></script>
+  </body>
+</html>
