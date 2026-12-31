@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashKit — Offline Receive QR</title>
+    <link rel="stylesheet" href="receive-qr.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a href="home.html" class="back-link">&larr; Home</a>
+        <span class="offline-pill">Offline Ready</span>
+      </header>
+
+      <section class="page-header">
+        <h1>Receive Money QR</h1>
+        <p>Show this locally generated QR code to receive money even without internet.</p>
+      </section>
+
+      <section class="qr-card" aria-label="Offline Payment QR Card">
+        <h2 id="display-name">CashKit User</h2>
+        <p class="qr-upi" id="display-upi">cashkit.user@upi</p>
+        <div class="qr-frame" id="qr-container" role="img" aria-label="Generated payment QR code"></div>
+        <div class="qr-amount" id="display-amount">Any amount</div>
+        <p class="qr-note" id="display-note">Scan to pay safely with CashKit</p>
+        <div class="qr-actions">
+          <button type="button" class="btn-secondary" id="copy-btn">Copy UPI Link</button>
+          <button type="button" class="btn-secondary" id="print-btn">Print Card</button>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h2>Customize QR Details</h2>
+        <form id="qr-form" class="qr-form">
+          <input id="payee-name" type="text" maxlength="32" placeholder="Your name" required />
+          <input id="upi-id" type="text" maxlength="45" placeholder="Your UPI ID (e.g., name@upi)" required />
+          <input id="qr-amount-input" type="number" min="0" step="1" placeholder="Fixed amount (optional)" />
+          <input id="qr-note-input" type="text" maxlength="40" placeholder="Note (e.g., Emergency support)" />
+          <button type="submit" class="btn-primary">Update QR Code</button>
+        </form>
+        <p class="feedback" id="qr-feedback" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="receive-qr.js"></script>
+  </body>
+</html>
